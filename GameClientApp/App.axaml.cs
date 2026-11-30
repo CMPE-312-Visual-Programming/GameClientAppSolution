@@ -1,19 +1,23 @@
+using System;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using GameClientApp.Interfaces.Login;
+using GameClientApp.Interfaces.Services;
+using GameClientApp.Interfaces.Storage;
+using GameClientApp.Services;
 using GameClientApp.Storages.Users;
 using GameClientApp.ViewModels.Main;
 using GameClientApp.ViewModels.Login;
 using GameClientApp.Views;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace GameClientApp;
 
 public partial class App : Application
 {
-    private IClassicDesktopStyleApplicationLifetime? _desktop;
-    private readonly UserStorage _userStorage = new();
+    public IServiceProvider? Services { get; private set; }
     
     public override void Initialize()
     {
@@ -22,43 +26,28 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        ServiceCollection collection = new ServiceCollection();
+        ConfigureServices(collection);
+        Services = collection.BuildServiceProvider();
+
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            _desktop = desktop;
-            _desktop.MainWindow = CreateLoginWindow();
+            var loginWindow = Services.GetRequiredService<LoginWindow>();
+            loginWindow.DataContext = Services.GetRequiredService<LoginWindowViewModel>();
+            desktop.MainWindow = loginWindow;
         }
 
         base.OnFrameworkInitializationCompleted();
     }
     
-    private LoginWindow CreateLoginWindow() => new()
+    private static void ConfigureServices(IServiceCollection services)
     {
-        DataContext = new LoginWindowViewModel(_userStorage, SwitchToMainWindow)
-    };
-    
-    private void SwitchToMainWindow(IPersonLoginControl loggedInUser)
-    {
-        var mainWindow = new MainWindow
-        {
-            DataContext = new MainViewModel(loggedInUser, SwitchToLoginWindow)
-        };
-
-        SwitchWindow(mainWindow);
-    }
-
-    private void SwitchToLoginWindow()
-    {
-        SwitchWindow(CreateLoginWindow());
-    }
-
-    private void SwitchWindow(Window newWindow)
-    {
-        if (_desktop is null)
-            return;
-
-        var oldWindow = _desktop.MainWindow;
-        _desktop.MainWindow = newWindow;
-        newWindow.Show();
-        oldWindow?.Close();
+        services.AddSingleton<IUserStorage, UserStorage>();
+        services.AddSingleton<IWindowService, WindowService>();
+        services.AddTransient<LoginWindowViewModel>();
+        services.AddTransient<LoginViewModel>();
+        services.AddTransient<RegisterViewModel>();
+        services.AddTransient<LoginWindow>();
+        services.AddTransient<MainWindow>();
     }
 }

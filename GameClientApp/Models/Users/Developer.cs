@@ -2,7 +2,7 @@ using GameClientApp.Base;
 using GameClientApp.Data.Users;
 
 namespace GameClientApp.Models.Users;
-public class Developer : PersonLoginBase
+public class Developer : UserLoginBase
 {
     protected override string RoleTitle => "Developer";
     

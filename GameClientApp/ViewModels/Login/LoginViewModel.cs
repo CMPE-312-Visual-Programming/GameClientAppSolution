@@ -1,29 +1,27 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using GameClientApp.Interfaces.Login;
-using GameClientApp.Models.Users;
-using GameClientApp.Storages.Users;
+using GameClientApp.Interfaces.Services;
+using GameClientApp.Interfaces.Storage;
 using GameClientApp.ViewModels.Base;
 
 namespace GameClientApp.ViewModels.Login;
+
 public partial class LoginViewModel : ViewModelBase
 {
-    private readonly UserStorage _userStorage;
-    private readonly Action _onGoToRegister;
-    private readonly Action<IPersonLoginControl> _onLoginSuccess;
+    private readonly IUserStorage _userStorage;
+    private readonly IWindowService _windowService;
+
+    public event Action? OnGoToRegister;
 
     [ObservableProperty] private string _username = string.Empty;
     [ObservableProperty] private string _password = string.Empty;
     [ObservableProperty] private string _errorMessage = string.Empty;
 
-    public LoginViewModel(UserStorage userStorage, Action onGoToRegister, Action<IPersonLoginControl> onLoginSuccess)
+    public LoginViewModel(IUserStorage userStorage, IWindowService windowService)
     {
         _userStorage = userStorage;
-        _onGoToRegister = onGoToRegister;
-        _onLoginSuccess = onLoginSuccess;
+        _windowService = windowService;
     }
 
     [RelayCommand]
@@ -34,7 +32,7 @@ public partial class LoginViewModel : ViewModelBase
         if (matchedUser is not null)
         {
             ErrorMessage = string.Empty;
-            _onLoginSuccess.Invoke(matchedUser);
+            _windowService.SwitchToMainWindow(matchedUser);
         }
         else
         {
@@ -43,5 +41,5 @@ public partial class LoginViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private void GoToRegister() => _onGoToRegister.Invoke();
+    private void GoToRegister() => OnGoToRegister?.Invoke();
 }

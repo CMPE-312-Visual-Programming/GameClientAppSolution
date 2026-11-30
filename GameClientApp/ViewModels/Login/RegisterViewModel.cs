@@ -2,15 +2,15 @@ using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using GameClientApp.Enums;
-using GameClientApp.Storages.Users;
+using GameClientApp.Interfaces.Storage;
 using GameClientApp.ViewModels.Base;
 
 namespace GameClientApp.ViewModels.Login;
 
 public partial class RegisterViewModel : ViewModelBase
 {
-    private readonly UserStorage _userStorage;
-    private readonly Action _onGoToLogin;
+    private readonly IUserStorage _userStorage;
+    public event Action? OnGoToLogin;
 
     [ObservableProperty] private string _username = string.Empty;
     [ObservableProperty] private string _password = string.Empty;
@@ -19,10 +19,9 @@ public partial class RegisterViewModel : ViewModelBase
 
     public RegistrableRole[] AvailableRoles { get; } = Enum.GetValues<RegistrableRole>();
 
-    public RegisterViewModel(UserStorage userStorage, Action onGoToLogin)
+    public RegisterViewModel(IUserStorage userStorage)
     {
         _userStorage = userStorage;
-        _onGoToLogin = onGoToLogin;
     }
 
     [RelayCommand]
@@ -33,7 +32,7 @@ public partial class RegisterViewModel : ViewModelBase
             Username = string.Empty;
             Password = string.Empty;
             ErrorMessage = string.Empty;
-            _onGoToLogin.Invoke();
+            OnGoToLogin?.Invoke();
         }
         else
         {
@@ -45,6 +44,6 @@ public partial class RegisterViewModel : ViewModelBase
     private void BackToLogin()
     {
         ErrorMessage = string.Empty;
-        _onGoToLogin.Invoke();
+        OnGoToLogin?.Invoke();
     }
 }

@@ -4,7 +4,7 @@ using GameClientApp.Interfaces.Login;
 
 namespace GameClientApp.Base;
 
-public abstract class PersonLoginBase(UserCredentials credentials) : IPersonLoginControl
+public abstract class UserLoginBase(UserCredentials credentials) : IUserLoginControl
 {
     protected readonly UserCredentials Credentials = credentials;
 

@@ -3,7 +3,7 @@ using GameClientApp.Data.Users;
 
 namespace GameClientApp.Models.Users;
 
-public class Client : PersonLoginBase
+public class Client : UserLoginBase
 {
     protected override string RoleTitle => "Client";
     

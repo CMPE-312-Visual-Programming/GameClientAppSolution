@@ -4,18 +4,19 @@ using System.Linq;
 using GameClientApp.Data.Users;
 using GameClientApp.Enums;
 using GameClientApp.Interfaces.Login;
+using GameClientApp.Interfaces.Storage;
 using GameClientApp.Models.Users;
 
 namespace GameClientApp.Storages.Users;
 
-public class UserStorage
+public class UserStorage: IUserStorage
 {
-    private readonly List<IPersonLoginControl> _users =
+    private readonly List<IUserLoginControl> _users =
     [
         new SuperAdmin()
     ];
 
-    public IPersonLoginControl? Authenticate(string username, string password)
+    public IUserLoginControl? Authenticate(string username, string password)
     {
         return _users.FirstOrDefault(u => u.CheckLogin(username, password));
     }
@@ -24,19 +25,19 @@ public class UserStorage
     {
         if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
         {
-            error = "Kullanıcı adı ve şifre boş bırakılamaz.";
+            error = "Username and password cannot be empty.";
             return false;
         }
 
         if (_users.Any(u => u.MatchesUsername(username)))
         {
-            error = "Bu kullanıcı adı zaten alınmış.";
+            error = "This username is already taken.";
             return false;
         }
 
         var credentials = new UserCredentials(username, password);
 
-        IPersonLoginControl newUser = role switch
+        IUserLoginControl newUser = role switch
         {
             RegistrableRole.Admin     => new Admin(credentials),
             RegistrableRole.Developer => new Developer(credentials),
