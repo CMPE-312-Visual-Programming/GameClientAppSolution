@@ -13,15 +13,14 @@ public partial class LoginWindowViewModel : ViewModelBase
 
     [ObservableProperty]
     private ViewModelBase _currentView;
-
-    public LoginWindowViewModel(Action<IPersonLoginControl> onLoginSuccess)
+    
+    public LoginWindowViewModel(UserStorage userStorage, Action<IPersonLoginControl> onLoginSuccess)
     {
-        var userStorage = new UserStorage();
-
         _loginVM = new LoginViewModel(userStorage, ShowRegister, onLoginSuccess);
         _registerVM = new RegisterViewModel(userStorage, ShowLogin);
         _currentView = _loginVM;
     }
+    
 
     private void ShowRegister() => CurrentView = _registerVM;
     private void ShowLogin() => CurrentView = _loginVM;

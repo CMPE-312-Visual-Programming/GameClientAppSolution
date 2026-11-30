@@ -12,17 +12,27 @@ public partial class MainViewModel : ViewModelBase
     [ObservableProperty] private string _windowTitle;
     [ObservableProperty] private ViewModelBase _currentView;
 
-    public MainViewModel(IPersonLoginControl loggedInUser)
+    
+    public MainViewModel(IPersonLoginControl loggedInUser, Action onLogout)
     {
-        _windowTitle = $"Ana Panel - {loggedInUser.DisplayName}";
+        _windowTitle = $"Main Panel - {loggedInUser.DisplayName}";
 
-        _currentView = loggedInUser switch
+        switch (loggedInUser)
         {
-            SuperAdmin => new SuperAdminViewModel(),
-            Admin      => new AdminViewModel(),
-            Developer  => new DeveloperViewModel(),
-            Client       => new ClientViewModel(),
-            _          => throw new ArgumentException("Undefined user type")
-        };
+            case SuperAdmin:
+                _currentView = new SuperAdminViewModel();
+                break;
+            case Admin:
+                _currentView = new AdminViewModel();
+                break;
+            case Developer:
+                _currentView = new DeveloperViewModel();
+                break;
+            case Client:
+                _currentView = new ClientViewModel();
+                break;
+            default:
+                throw new ArgumentException("Undefined user type");
+        }
     }
 }
