@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:GameClientApp.ViewModels.Product"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="GameClientApp.Views.Product.AddGameView"
+             x:DataType="vm:AddGameViewModel">
+    
+        <StackPanel Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Top"  Spacing="8">
+            <TextBox Width="200" Height="20" Watermark="Game Name" Text="{Binding GameName}" />
+            <ComboBox Width="140" ItemsSource="{Binding Genres}" SelectedItem="{Binding SelectedGenre}" />
+            <Button Content="Add Game" Command="{Binding AddGameCommand}" />
+        </StackPanel>
+
+</UserControl>

@@ -1,0 +1,10 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="SystemControlBackgroundChromeMediumLowBrush" Color="DarkSlateGray"/>
+    <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="DarkSlateGray"/>
+    <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#3D6666"/>
+    <SolidColorBrush x:Key="ComboBoxBackground" Color="DarkSlateGray"/>
+    <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#385E5E"/>
+    <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="#3D6666"/>
+</ResourceDictionary>
+

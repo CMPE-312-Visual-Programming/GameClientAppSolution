@@ -6,6 +6,8 @@
         xmlns:viewsusers="clr-namespace:GameClientApp.Views.Users"
         xmlns:views="clr-namespace:GameClientApp.Views"
         xmlns:main="clr-namespace:GameClientApp.ViewModels.Main"
+        xmlns:vmmenu="using:GameClientApp.ViewModels.Menu.UserTopMenu"
+        xmlns:viewmenu="using:GameClientApp.Views.Menu.UserTopMenu"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="GameClientApp.Views.MainWindow"
         x:DataType="main:MainViewModel"
@@ -13,6 +15,9 @@
         Title="GameClientApp">
     
     <Window.DataTemplates>
+        <DataTemplate DataType="vmmenu:DeveloperTopMenuViewModel">
+            <viewmenu:DeveloperTopMenuView />
+        </DataTemplate>
         <DataTemplate DataType="vmusers:SuperAdminViewModel">
             <viewsusers:SuperAdminView />
         </DataTemplate>
@@ -28,7 +33,9 @@
     </Window.DataTemplates>
     
     <DockPanel>
-        <views:CustomTitleBar DockPanel.Dock="Top" />
+        <views:CustomTitleBar DockPanel.Dock="Top"
+                              MenuContent="{Binding CurrentView.TopMenu}"
+                              LogoutCommand="{Binding LogoutCommand}" />
         <ContentControl Content="{Binding CurrentView}" />
     </DockPanel>
 

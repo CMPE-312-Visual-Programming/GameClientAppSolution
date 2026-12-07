@@ -1,3 +1,5 @@
+using System.Windows.Input;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -10,6 +12,25 @@ public partial class CustomTitleBar : UserControl
     {
         InitializeComponent();
     }
+    
+    public static readonly StyledProperty<object?> MenuContentProperty =
+        AvaloniaProperty.Register<CustomTitleBar, object?>(nameof(MenuContent));
+
+    public object? MenuContent
+    {
+        get => GetValue(MenuContentProperty);
+        set => SetValue(MenuContentProperty, value);
+    }
+    
+    public static readonly StyledProperty<ICommand?> LogoutCommandProperty =
+        AvaloniaProperty.Register<CustomTitleBar, ICommand?>(nameof(LogoutCommand));
+
+    public ICommand? LogoutCommand
+    {
+        get => GetValue(LogoutCommandProperty);
+        set => SetValue(LogoutCommandProperty, value);
+    }
+    
 
     private Window? HostWindow => TopLevel.GetTopLevel(this) as Window;
 

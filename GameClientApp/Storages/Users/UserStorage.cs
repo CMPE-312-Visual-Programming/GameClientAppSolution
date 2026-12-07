@@ -35,7 +35,7 @@ public class UserStorage: IUserStorage
             return false;
         }
 
-        var credentials = new UserCredentials(username, password);
+        var credentials = new UserCredentials(Guid.CreateVersion7(), username, password);
 
         IUserLoginControl newUser = role switch
         {

@@ -24,8 +24,16 @@
         <Setter Property="Foreground" Value="AliceBlue"/>
     </Style>
     
+    <Style Selector="Button.logoutButton">
+        <Setter Property="Background" Value="Firebrick"/>
+        <Setter Property="Width" Value="100"/>
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="Foreground" Value="AliceBlue"/>
+    </Style>
+    
     <Style Selector="Window.login">
         <Setter Property="Width" Value="400"/>
         <Setter Property="Height" Value="300"/>
     </Style>
 </Styles>
+

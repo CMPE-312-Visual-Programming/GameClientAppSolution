@@ -2,7 +2,24 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:GameClientApp.ViewModels.Users"
+             xmlns:vmGame="using:GameClientApp.ViewModels.Product"
+             xmlns:viewGame="using:GameClientApp.Views.Product"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:DataType="vm:DeveloperViewModel"
              x:Class="GameClientApp.Views.Users.DeveloperView">
-    Welcome Developer!
+   
+    <UserControl.DataTemplates>
+        <DataTemplate DataType="{x:Type vmGame:ListGameViewModel}">
+            <viewGame:ListGameView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vmGame:AddGameViewModel}">
+            <viewGame:AddGameView />
+        </DataTemplate>
+    </UserControl.DataTemplates>
+    
+    <Grid RowDefinitions="Auto, *">
+        <TextBlock Grid.Row="0" Text="Developer View" />
+        <ContentControl Grid.Row="1" Content="{Binding CurrentView }" />
+    </Grid>
 </UserControl>

@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vmmenu="using:GameClientApp.ViewModels.Menu.UserTopMenu"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:DataType="vmmenu:DeveloperTopMenuViewModel"
+             x:Class="GameClientApp.Views.Menu.UserTopMenu.DeveloperTopMenuView">
+    
+    <StackPanel Orientation="Horizontal">
+        <Button Content="Games"
+                HorizontalAlignment="Center">
+            <Button.Flyout>
+                <MenuFlyout>
+                    <MenuItem Header="Add Game" Command="{Binding OpenAddGameCommand }"/>
+                    <MenuItem Header="-"/>
+                    <MenuItem Header="Show Games" Command="{Binding OpenListGameCommand }"/>        
+                </MenuFlyout>
+            </Button.Flyout>
+        </Button>
+    </StackPanel>
+</UserControl>

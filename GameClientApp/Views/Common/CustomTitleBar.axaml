@@ -3,18 +3,30 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:views="using:GameClientApp.Views"
              x:Class="GameClientApp.Views.CustomTitleBar">
     <Border Classes="topBar" PointerPressed="OnTitleBarPointerPressed">
-        <DockPanel>
+        <DockPanel LastChildFill="False">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button Margin="12"
+                        Content="Logout"
+                        Classes="logoutButton"
+                        Command="{Binding LogoutCommand, RelativeSource={RelativeSource AncestorType=views:CustomTitleBar}}"
+                        IsVisible="{Binding LogoutCommand, RelativeSource={RelativeSource AncestorType=views:CustomTitleBar}, Converter={x:Static ObjectConverters.IsNotNull}}" />
                 <Button Content="—" Classes="windowButtons" Click="OnMinimizeClick" />
                 <Button Content="☐" Classes="windowButtons" Click="OnMaximizeClick" />
                 <Button Content="✕" Classes="windowButtons" Click="OnCloseClick" />
             </StackPanel>
-            <TextBlock Text="GameClientApp"
-                       VerticalAlignment="Center"
-                       Margin="12,0"
-                       Foreground="White" />
+           
+            <TextBlock DockPanel.Dock="Left"
+                        Text="GameClientApp"
+                        VerticalAlignment="Center"
+                        Margin="12,0"
+                        Foreground="White" />
+            
+            <ContentControl DockPanel.Dock="Left"
+                            VerticalAlignment="Center"
+                            Content="{Binding MenuContent, RelativeSource={RelativeSource AncestorType=views:CustomTitleBar}}" />
         </DockPanel>
     </Border>
 </UserControl>

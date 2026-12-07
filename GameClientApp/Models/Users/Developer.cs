@@ -1,3 +1,4 @@
+using System;
 using GameClientApp.Base;
 using GameClientApp.Data.Users;
 

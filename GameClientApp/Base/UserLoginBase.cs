@@ -9,6 +9,8 @@ public abstract class UserLoginBase(UserCredentials credentials) : IUserLoginCon
     protected readonly UserCredentials Credentials = credentials;
 
     protected abstract string RoleTitle { get; }
+    
+    public Guid UserId => Credentials.userID;
 
     public string DisplayName => $"{RoleTitle}: {Credentials.Username}";
 

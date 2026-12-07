@@ -10,6 +10,9 @@ using GameClientApp.Services;
 using GameClientApp.Storages.Users;
 using GameClientApp.ViewModels.Main;
 using GameClientApp.ViewModels.Login;
+using GameClientApp.ViewModels.Menu.UserTopMenu;
+using GameClientApp.ViewModels.Product;
+using GameClientApp.ViewModels.Users;
 using GameClientApp.Views;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -44,10 +47,24 @@ public partial class App : Application
     {
         services.AddSingleton<IUserStorage, UserStorage>();
         services.AddSingleton<IWindowService, WindowService>();
+        services.AddSingleton<IGameService, GameService>();
         services.AddTransient<LoginWindowViewModel>();
         services.AddTransient<LoginViewModel>();
         services.AddTransient<RegisterViewModel>();
         services.AddTransient<LoginWindow>();
         services.AddTransient<MainWindow>();
+        
+        services.AddTransient<SuperAdminViewModel>();
+        services.AddTransient<AdminViewModel>();
+        services.AddTransient<DeveloperViewModel>();
+        services.AddTransient<ClientViewModel>();
+        
+        services.AddTransient<AddGameViewModel>();
+        services.AddTransient<ListGameViewModel>();
+        
+        services.AddTransient<DeveloperTopMenuViewModel>();
+        services.AddTransient<SuperAdminTopMenuViewModel>();
+        services.AddTransient<AdminTopMenuViewModel>();
+        services.AddTransient<ClientTopMenuViewModel>();
     }
 }
