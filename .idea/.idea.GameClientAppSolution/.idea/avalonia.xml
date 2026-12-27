@@ -18,9 +18,11 @@
         <entry key="GameClientApp/Views/Main/MainWindow.axaml" value="GameClientApp/GameClientApp.csproj" />
         <entry key="GameClientApp/Views/MainWindow.axaml" value="GameClientApp/GameClientApp.csproj" />
         <entry key="GameClientApp/Views/Menu/UserTopMenu/AdminTopMenu.axaml" value="GameClientApp/GameClientApp.csproj" />
+        <entry key="GameClientApp/Views/Menu/UserTopMenu/AdminTopMenuView.axaml" value="GameClientApp/GameClientApp.csproj" />
         <entry key="GameClientApp/Views/Menu/UserTopMenu/ClientTopMenu.axaml" value="GameClientApp/GameClientApp.csproj" />
         <entry key="GameClientApp/Views/Menu/UserTopMenu/ClientTopMenuView.axaml" value="GameClientApp/GameClientApp.csproj" />
         <entry key="GameClientApp/Views/Menu/UserTopMenu/DeveloperTopMenu.axaml" value="GameClientApp/GameClientApp.csproj" />
+        <entry key="GameClientApp/Views/Menu/UserTopMenu/DeveloperTopMenuView.axaml" value="GameClientApp/GameClientApp.csproj" />
         <entry key="GameClientApp/Views/Menu/UserTopMenu/SuperAdminTopMenu.axaml" value="GameClientApp/GameClientApp.csproj" />
         <entry key="GameClientApp/Views/Menu/UserTopMenu/SuperAdminTopMenuView.axaml" value="GameClientApp/GameClientApp.csproj" />
         <entry key="GameClientApp/Views/Product/AddGameView.axaml" value="GameClientApp/GameClientApp.csproj" />
